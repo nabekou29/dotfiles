@@ -326,18 +326,37 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.props.hasSurvey) return next(e)
-
-    const [model, effort, usage, git, now] = await Promise.all([
-      read($, modelAtom),
-      read($, effortAtom),
-      read($, usageAtom),
-      read($, gitAtom),
-      read($, nowAtom),
-    ])
-    const band: Band = { model, effort, usage, git, now }
-    const tree = e.surface === 'terminal' ? drawTerminal($.ui.resolve(e), band) : drawGraphical($.ui.resolve(e), band)
-    return tree ?? next(e)
+  // The terminal draws it under the prompt, in the status line's place.
+  on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {
+    if (e.props.maxRows === 0) return next(e)
+    const elements = $.ui.resolve(e)
+    const { Box } = elements
+    const [band, beneath] = await Promise.all([readBand($), next(e)])
+    const tree = drawTerminal(elements, band)
+    if (tree === null) return beneath
+    // Keeps a statusLine command's output and other mods' rows under ours.
+    return (
+      <Box flexDirection="column">
+        {tree}
+        {beneath}
+      </Box>
+    )
   })
+
+  // The apps raise no StatusLine, so they keep the band above the prompt.
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.surface === 'terminal' || e.props.hasSurvey) return next(e)
+    return drawGraphical($.ui.resolve(e), await readBand($)) ?? next(e)
+  })
+}
+
+async function readBand($: EngineInterface): Promise<Band> {
+  const [model, effort, usage, git, now] = await Promise.all([
+    read($, modelAtom),
+    read($, effortAtom),
+    read($, usageAtom),
+    read($, gitAtom),
+    read($, nowAtom),
+  ])
+  return { model, effort, usage, git, now }
 }

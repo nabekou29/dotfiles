@@ -15,6 +15,13 @@ const BAND = {
   },
 } as const
 
+const STATUS_LINE = {
+  plugin: 'status-band',
+  component: 'StatusLine',
+  surface: 'terminal',
+  props: { text: null, isManaged: false, isWorking: false, maxRows: 5, columns: 120 },
+} as const
+
 const NOW = Date.parse('2026-11-30T00:00:00Z')
 
 /** Stands for the engine beneath the mod. */
@@ -37,11 +44,11 @@ function engine(on: On, branch = 'main', root = '/repo'): void {
   mock.clock(on, { now: NOW })
 }
 
-test('the terminal band shows the model, context, limits and branch', async ($, on) => {
+test('the terminal status line shows the model, context, limits and branch', async ($, on) => {
   engine(on)
   await $.session.start({ cwd: '/repo', surface: 'terminal', isInteractive: true })
 
-  const ui = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  const ui = await $.ui.mount(STATUS_LINE)
   expect(await ui.find({ type: 'Text', text: /Opus 5\.5/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /xhigh/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /23%/ })).toBeDefined()
@@ -49,6 +56,20 @@ test('the terminal band shows the model, context, limits and branch', async ($, 
   expect(await ui.find({ type: 'Text', text: /\(3h52m\)/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /\(6d0h\)/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /main/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a statusLine command keeps its output under the band', async ($, on) => {
+  engine(on)
+  on('ui.render', ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>from the command</Text>
+  })
+  await $.session.start({ cwd: '/repo', surface: 'terminal', isInteractive: true })
+
+  const ui = await $.ui.mount({ ...STATUS_LINE, props: { ...STATUS_LINE.props, text: 'from the command' } })
+  expect(await ui.find({ type: 'Text', text: /Opus 5\.5/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: 'from the command' })).toBeDefined()
   await ui.unmount()
 })
 
@@ -82,6 +103,19 @@ test('a linked worktree is named beside its branch', async ($, on) => {
   await ui.unmount()
 })
 
+test('the terminal leaves the band above the prompt to the engine', async ($, on) => {
+  engine(on)
+  on('ui.render', ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>engine</Text>
+  })
+  await $.session.start({ cwd: '/repo', surface: 'terminal', isInteractive: true })
+
+  const ui = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  expect((await ui.find({ type: 'Text' }))?.text).toBe('engine')
+  await ui.unmount()
+})
+
 test('a survey keeps the band', async ($, on) => {
   engine(on)
   on('ui.render', ($, e) => {
@@ -90,7 +124,7 @@ test('a survey keeps the band', async ($, on) => {
   })
   await $.session.start({ cwd: '/repo', surface: 'terminal', isInteractive: true })
 
-  const ui = await $.ui.mount({ ...BAND, surface: 'terminal', props: { ...BAND.props, hasSurvey: true } })
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop', props: { ...BAND.props, hasSurvey: true } })
   expect((await ui.find({ type: 'Text' }))?.text).toBe('engine')
   await ui.unmount()
 })
