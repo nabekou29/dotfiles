@@ -145,11 +145,6 @@
       }
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "\"$CLAUDE_CONFIG_DIR\"/_scripts/statusline.sh",
-    "padding": 1
-  },
   "enabledPlugins": {
     "agent-sdk-dev@claude-code-plugins": true,
     "context7@claude-plugins-official": true,
