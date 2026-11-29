@@ -1,0 +1,5 @@
+{
+  "name": "git-wt-isolate",
+  "version": "0.1.0",
+  "description": "Makes the worktrees of EnterWorktree, --worktree and subagent isolation with git-wt instead of Claude Code's built-in Git worktrees"
+}
