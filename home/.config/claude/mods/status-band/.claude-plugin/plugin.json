@@ -1,0 +1,6 @@
+{
+  "name": "status-band",
+  "version": "0.1.0",
+  "description": "Model, effort, context, rate limits and git branch in the band above the prompt",
+  "types": "./types/index.d.ts"
+}

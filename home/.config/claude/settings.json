@@ -4,7 +4,7 @@
   "env": {
     "EDITOR": "nvim",
     "CLAUDE_CODE_NO_FLICKER": "1",
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/.config/claude/mods/bash-guard:~/.config/claude/mods/git-wt-isolate"
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/.config/claude/mods/bash-guard:~/.config/claude/mods/git-wt-isolate:~/.config/claude/mods/status-band"
   },
   "permissions": {
     "allow": [
