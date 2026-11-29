@@ -21,9 +21,19 @@ Ask the user if the scope is ambiguous.
 
 ## Hook Patterns
 
-### PreToolUse: Block a Bash command (deny)
+### Global: Block a Bash command (deny)
 
-Add a check to the existing `validate-bash.sh` script. Do NOT create a new hook entry in settings.json if one already exists for `Bash`.
+Global Bash blocks live in the `bash-guard` mod (`~/.config/claude/mods/bash-guard/`), not in a settings.json hook. It checks Bash and Monitor commands, splitting each command line into the programs it runs, so quoted text, heredoc bodies and comments are not matched.
+
+1. Add a `Rule` to `hooks/rules.ts` and list it in `RULES`. A rule receives one simple command's argv; use `commandName(argv[0])` for the program and `gitOf(argv)` for git subcommands.
+2. Add refuse / allow cases to `tests/rules.test.ts`, including a false positive the rule must not hit.
+3. Run `claude plugin test ~/.config/claude/mods/bash-guard` and `claude plugin validate ~/.config/claude/mods/bash-guard`.
+
+The mod is loaded through `CLAUDE_CODE_PLUGIN_DIRS` in settings.json `env`; a new session picks up the change.
+
+### Project-specific: Block a Bash command (deny)
+
+Add a check to the project's `validate-bash.sh` script. Do NOT create a new hook entry in settings.json if one already exists for `Bash`.
 
 **Pattern** — append before the final `exit 0`:
 

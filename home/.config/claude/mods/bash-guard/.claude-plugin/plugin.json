@@ -1,0 +1,5 @@
+{
+  "name": "bash-guard",
+  "version": "0.1.0",
+  "description": "Refuses Bash and Monitor commands that break this machine's conventions (sed/awk, force push, bulk git add, git worktree)"
+}

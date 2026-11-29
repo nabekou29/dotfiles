@@ -49,6 +49,7 @@ XDG_CONFIG_HOME = { default = "{{env.HOME}}/.config" }
 "~/.config/claude/_scripts" = "home/.config/claude/_scripts"
 "~/.config/claude/output-styles" = "home/.config/claude/output-styles"
 "~/.config/claude/rules" = "home/.config/claude/rules"
+"~/.config/claude/mods" = "home/.config/claude/mods"
 "~/.config/claude/skills/*" = "home/.config/claude/skills/*"                     # brew やスキル管理 CLI がここに実体やリンクを作る
 
 

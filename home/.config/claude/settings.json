@@ -3,7 +3,8 @@
   "cleanupPeriodDays": 90,
   "env": {
     "EDITOR": "nvim",
-    "CLAUDE_CODE_NO_FLICKER": "1"
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/.config/claude/mods/bash-guard"
   },
   "permissions": {
     "allow": [
@@ -52,15 +53,6 @@
   },
   "hooks": {
     "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_CONFIG_DIR\"/_scripts/validate-bash.sh"
-          }
-        ]
-      },
       {
         "matcher": "EnterWorktree|ExitWorktree",
         "hooks": [
