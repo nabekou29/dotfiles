@@ -22,6 +22,8 @@ rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+b>s", "pane.split", { direction = "down" })
 rex.bind("ctrl+b>shift+c", "client.tab.rename")
 rex.bind("ctrl+b>p", "client.settings")
+rex.bind("ctrl+b>x", "pane.close")
+rex.bind("ctrl+b>b", "client.sidebar.toggle")
 -- シーケンスの開始キーにした ctrl+b は単独では端末内のプログラムに届かなくなるので、2 回押しで送る
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
 
