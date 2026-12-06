@@ -53,11 +53,11 @@ rex.action({
 })
 rex.bind("ctrl+b>ctrl+g", "lazygit_float")
 
--- タブ・セッション
-rex.bind("alt+shift+h", "client.tab.previous")
-rex.bind("alt+shift+l", "client.tab.next")
-rex.bind("alt+shift+k", "session.previous")
-rex.bind("alt+shift+j", "session.next")
+-- タブはサイドバーに縦に並べているので上下 (k/j)、セッションは左右 (h/l)
+rex.bind("alt+shift+k", "client.tab.previous")
+rex.bind("alt+shift+j", "client.tab.next")
+rex.bind("alt+shift+h", "session.previous")
+rex.bind("alt+shift+l", "session.next")
 
 -- ペイン
 rex.bind("ctrl+shift+enter", "pane.zoom")
