@@ -62,6 +62,19 @@ rex.bind("alt+shift+l", "session.next")
 -- ペイン
 rex.bind("ctrl+shift+enter", "pane.zoom")
 
+-- リサイズモード。exclusive にして、モード中に押したキーが端末に入力されないようにする。
+-- esc (Rex の既定) か enter で抜ける。
+rex.mode("resize", { exclusive = true })
+rex.bind("ctrl+b>r", "client.mode.enter", { name = "resize" })
+for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  for _, k in ipairs({ key, direction }) do
+    rex.bind("resize/" .. k, "pane.resize", { direction = direction })
+    rex.bind("resize/shift+" .. k, "pane.resize", { direction = direction, amount = 15 })
+  end
+end
+rex.bind("resize/=", "pane.balance")
+rex.bind("resize/enter", "client.mode.exit")
+
 -- ctrl+shift+hjkl でペイン移動。前面が vim 系ならキーをそのまま渡し、
 -- vim 側でウィンドウを移動させる (画面端では vim 側から rex focus を呼ぶ)
 local vim_names = { nvim = true, neovim = true, vim = true }
