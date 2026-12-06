@@ -174,7 +174,7 @@
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "xhigh",
-      "autoCompactWindow": 400000
+      "autoCompactWindow": "auto"
     }
   },
   "autoUpdatesChannel": "latest",
