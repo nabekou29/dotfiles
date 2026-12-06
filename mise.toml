@@ -115,6 +115,12 @@ ShowPercent = "YES"
 # ネットワークボリュームに .DS_Store を作らない
 DSDontWriteNetworkStores = true
 
+# Rex の init.lua (rex.set) はまだフォントを扱えないので、設定画面が書き込む defaults を宣言する。
+# キー名はドキュメントにない内部のもので、Rex の更新で変わりうる。
+[bootstrap.macos.defaults."com.superlogical.rex"]
+"Workspace.terminalFontName" = "Moralerspace Krypton"
+"Workspace.terminalFontPointSize" = 13.0
+
 [bootstrap.files."/etc/pam.d/sudo_local"]
 # Touch ID で sudo 認証し、蓋を閉じていて使えない時は Apple Watch で認証する。
 # sudo への昇格は mise が行う。
