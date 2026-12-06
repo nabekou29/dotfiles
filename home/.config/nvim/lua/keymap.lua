@@ -5,15 +5,21 @@ if vim.g.vscode then
   return
 end
 
--- nvim 内ウィンドウ移動。herdr 配下では画面端で隣ペインへ抜ける。
+-- nvim 内ウィンドウ移動。herdr / Rex 配下では画面端で隣ペインへ抜ける。
 do
   local directions = { h = "left", j = "down", k = "up", l = "right" }
   local in_herdr = vim.env.HERDR_ENV == "1"
+  local in_rex = vim.env.REX_BLOCK ~= nil
   local function move(hjkl)
     local oldwin = vim.api.nvim_get_current_win()
     vim.cmd.wincmd(hjkl)
-    if in_herdr and oldwin == vim.api.nvim_get_current_win() then
+    if oldwin ~= vim.api.nvim_get_current_win() then
+      return
+    end
+    if in_herdr then
       vim.fn.system({ "herdr", "pane", "focus", "--direction", directions[hjkl], "--current" })
+    elseif in_rex then
+      vim.fn.system({ "rex", "focus", directions[hjkl] })
     end
   end
   for k, dir in pairs(directions) do
