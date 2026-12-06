@@ -23,6 +23,7 @@ tap "k1LoW/tap", trusted: true
 tap "ngrok/ngrok", trusted: true
 tap "neurosnap/tap", trusted: true
 tap "shobhit99/tap", trusted: true
+tap "stepn1k/capybar", "https://github.com/stepn1k/CapyBar", trusted: true
 tap "vjeantet/tap", trusted: true
 
 # ========== Formulae ==========
@@ -149,7 +150,7 @@ cask "openlogi"
 cask "raycast"
 cask "snapzy"
 cask "shobhit99/tap/supercmd"
-cask "thaw"
+cask "stepn1k/capybar/capybar"
 
 ## ---------- Browser ----------
 cask "firefox"

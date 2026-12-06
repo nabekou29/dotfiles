@@ -114,24 +114,6 @@ ShowPercent = "YES"
 # ネットワークボリュームに .DS_Store を作らない
 DSDontWriteNetworkStores = true
 
-[bootstrap.macos.defaults."com.stonerl.Thaw"]
-SUEnableAutomaticChecks = false
-SUAutomaticallyUpdate = false
-SUSendProfileInfo = false
-# macOS 27 に対応しているのは 3.x (alpha チャンネル) だけ。cask が入れるのは 2.x の stable
-UpdateChannel = "alpha"
-# Thaw Bar (ポップアップ式メニューバー) を使う。この2つは初回起動時にディスプレイごとの設定へ移行される
-UseIceBar = true
-IceBarLocation = 2
-# 常時非表示セクションを有効化
-EnableAlwaysHiddenSection = true
-ShowAllSectionsOnUserDrag = true
-HideApplicationMenus = true
-# 自動再非表示
-AutoRehide = true
-RehideStrategy = 0
-RehideInterval = 15
-
 [bootstrap.files."/etc/pam.d/sudo_local"]
 # Touch ID で sudo 認証し、蓋を閉じていて使えない時は Apple Watch で認証する。
 # sudo への昇格は mise が行う。
