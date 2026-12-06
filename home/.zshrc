@@ -199,7 +199,8 @@ function __prompt_preexec() {
 preexec_functions+=(__prompt_preexec)
 precmd_functions+=(__prompt_precmd)
 
-if [ -d ~/.terminfo ]; then
+# WezTerm 以外の端末 (Rex や、WezTerm 内で動く herdr) が設定した TERM は上書きしない
+if [[ $TERM_PROGRAM == WezTerm ]] && infocmp wezterm &>/dev/null; then
     export TERM=wezterm
 fi
 
