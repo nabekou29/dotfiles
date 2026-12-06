@@ -126,6 +126,7 @@ brew "sl"
 ## ---------- Terminal ----------
 cask "alacritty"
 cask "ghostty"
+cask "rex-app"
 cask "wezterm@nightly"
 
 ## ---------- Fonts ----------
