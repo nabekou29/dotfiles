@@ -81,7 +81,7 @@ quality = "high"
 max_resolution = "auto"
 fps = 30
 output_mode = "video"
-capture_system_audio = true
+capture_system_audio = false
 capture_microphone = false
 microphone_device_id = "system-default"
 remember_last_area = true
@@ -114,7 +114,7 @@ play_sounds = true
 open_in_finder_after_save = true
 position = "bottomRight"
 auto_dismiss = true
-auto_dismiss_delay = 10.0
+auto_dismiss_delay = 30.0
 pause_countdown_on_hover = true
 overlay_scale = 1.0
 drag_drop = true
@@ -194,7 +194,7 @@ key = "4"
 modifiers = ["command", "shift", "control"]
 
 [shortcuts.global.area_annotate]
-enabled = true
+enabled = false
 key = "7"
 modifiers = ["command", "shift"]
 
@@ -286,7 +286,7 @@ modifiers = ["command", "shift"]
 [shortcuts.global.history]
 enabled = true
 key = "H"
-modifiers = ["command", "shift"]
+modifiers = ["command", "option"]
 
 [shortcuts.global.pick_color]
 enabled = false
