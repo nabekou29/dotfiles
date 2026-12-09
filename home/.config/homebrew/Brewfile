@@ -141,6 +141,7 @@ cask "font-moralerspace"
 cask "1password"
 cask "1password-cli"
 cask "activitywatch"
+cask "alt-tab"
 cask "azookey"
 cask "finetune"
 cask "google-japanese-ime"
@@ -157,6 +158,7 @@ cask "stepn1k/capybar/capybar"
 ## ---------- Browser ----------
 cask "firefox"
 cask "google-chrome"
+cask "thebrowsercompany-dia"
 
 ## ---------- Development ----------
 cask "android-platform-tools"
