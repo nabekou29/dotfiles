@@ -25,6 +25,10 @@
   typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
   typeset -g POWERLEVEL9K_DISABLE_HOT_RELOAD=true
 
+  # ── Shell Integration ───────────────────────────────────────────────────────
+  # OSC 133 (プロンプトとコマンド境界の印) を出す
+  typeset -g POWERLEVEL9K_TERM_SHELL_INTEGRATION=true
+
   # ── Segment Layout ──────────────────────────────────────────────────────────
   # Line 1: dir / git / languages / gcloud / exec_time
   # Line 2: prompt char (> or ✗)
