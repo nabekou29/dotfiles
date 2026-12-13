@@ -87,6 +87,9 @@
       "$NONO_CONFIG/profiles",
 
       "$XDG_CONFIG_HOME/nvim",
+      "$XDG_CONFIG_HOME/herdr-app",
+      // ~/.local/bin/hc の実体。読めないと hc が command not found になる
+      "$XDG_DATA_HOME/herdr-core",
       "$XDG_CONFIG_HOME/hunk",
       "$XDG_CONFIG_HOME/ripgrep",
       "$XDG_CONFIG_HOME/octorus",
