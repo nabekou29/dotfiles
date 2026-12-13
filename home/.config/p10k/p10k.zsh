@@ -28,7 +28,7 @@
   # ── Segment Layout ──────────────────────────────────────────────────────────
   # Line 1: dir / git / languages / gcloud / exec_time
   # Line 2: prompt char (> or ✗)
-  # Right:  time
+  # Right:  time (line 2)
   typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
     dir
     vcs
@@ -46,7 +46,11 @@
     prompt_char
   )
 
+  # 1行目の右端に置くと行が端末幅いっぱいになり、幅を縮めたときに端末が折り返す。
+  # zsh は増えた行数を知らないまま描き直すので、リサイズのたびにプロンプトの残骸が溜まる。
   typeset -g POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
+    # --- line 2 ---
+    newline
     time
   )
 
