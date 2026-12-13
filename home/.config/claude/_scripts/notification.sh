@@ -57,7 +57,10 @@ esac
 # 加えて、フックを止めないよう必ずバックグラウンド実行する
 alerter --message "$NOTIFY_MSG" --title "$TITLE" --sound default --timeout 60 --content-image 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/claude-ai-icon.png' >/dev/null 2>&1 &
 
-# Pushover notification
+# Pushover notification (true で iPhone への通知を送る)
+PUSHOVER_ENABLED=false
+[[ "$PUSHOVER_ENABLED" == true ]] || exit 0
+
 PUSHOVER_ARGS=(
     --form-string "token=${CC_PUSHOVER_API_KEY}"
     --form-string "user=${CC_PUSHOVER_USER_KEY}"
