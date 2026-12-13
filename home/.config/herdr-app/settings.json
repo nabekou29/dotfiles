@@ -1,0 +1,11 @@
+{
+  "theme": "iceberg-dark",
+  "font": "Moralerspace Krypton",
+  "option_as_alt": "on",
+  "telemetry": false,
+  "layouts": {
+    "main": {
+      "pane_gaps": "4"
+    }
+  }
+}
