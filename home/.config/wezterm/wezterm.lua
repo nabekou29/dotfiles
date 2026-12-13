@@ -8,13 +8,13 @@ local config = wezterm.config_builder()
 config.term = "wezterm"
 config.use_ime = true
 config.macos_forward_to_ime_modifier_mask = "SHIFT|CTRL" -- IME に SHIFT or CTRL を渡す。これがないと C-m とかのキーバインドが動かない。
--- Alt (Option) を TUI (herdr など) に Alt modifier として送る
+-- Alt (Option) を端末内のプログラムに Alt modifier として送る
 config.send_composed_key_when_left_alt_is_pressed = false
 config.send_composed_key_when_right_alt_is_pressed = false
 config.use_dead_keys = false
 config.scrollback_lines = 35000
--- herdr 側で ctrl+shift+hjkl と ctrl+shift+enter を使っており、レガシー
--- エンコーディングでは ctrl+shift+<letter> を ctrl+<letter> と区別できない。
+-- nvim で ctrl+shift+hjkl を使っており、レガシーエンコーディングでは
+-- ctrl+shift+<letter> を ctrl+<letter> と区別できない。
 config.enable_kitty_keyboard = true
 
 --- UI ---
@@ -55,7 +55,6 @@ config.window_frame = {
   active_titlebar_bg = "#121212",
 }
 
--- ペイン/タブ/ワークスペース管理は herdr に委ねる。
 -- タブ整形・workspace 表示は持たず、情報表示用のステータスバーだけを出す。
 statusbar.setup(wezterm, config)
 

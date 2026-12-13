@@ -1,5 +1,4 @@
 -- ステータスバー（旧 tabline.lua の update-status を忠実に踏襲）
--- workspace/zoom 表示は herdr に委譲するため省く。
 -- jq 依存 → wezterm.json_parse に置換。git/music はキャッシュ。
 local M = {}
 
@@ -36,25 +35,7 @@ local function battery_icon(state, charge)
   end
 end
 
--- herdr は外側ターミナルにウィンドウタイトル (OSC 0/2) を書くが、ペイン内の
--- OSC 7 (cwd 通知) は外へ流さない。そのため herdr 起動中は wezterm 側の
--- pane:get_current_working_dir() が herdr を起動したディレクトリのまま固定される。
--- herdr がフォアグラウンドの間は、herdr にアクティブな pane の cwd を問い合わせる。
-local function resolve_cwd(wezterm, pane)
-  local process = pane:get_foreground_process_name() or ""
-  if process:match("/herdr$") then
-    -- フォアグラウンドのプロセスパスがそのまま実行可能な herdr バイナリ。
-    -- wezterm GUI は shell の PATH を継承しないため、これを使うのが確実。
-    local ok, cwd = pcall(function()
-      local spawned, stdout = wezterm.run_child_process({ process, "pane", "current" })
-      if not spawned then return nil end
-      local data = wezterm.json_parse(stdout)
-      local p = data and data.result and data.result.pane
-      if not p then return nil end
-      return p.foreground_cwd or p.cwd
-    end)
-    if ok and cwd then return cwd end
-  end
+local function resolve_cwd(pane)
   local uri = pane:get_current_working_dir()
   return uri and uri.file_path or nil
 end
@@ -144,7 +125,7 @@ function M.setup(wezterm, config)
   end)
 
   wezterm.on("update-status", function(window, pane)
-    local cwd_path = resolve_cwd(wezterm, pane)
+    local cwd_path = resolve_cwd(pane)
     local cwd    = format_cwd(cwd_path)
     local branch = get_git_branch(wezterm, cwd_path)
     local music  = get_music(wezterm)

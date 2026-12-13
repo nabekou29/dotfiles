@@ -87,7 +87,6 @@
       "$NONO_CONFIG/profiles",
 
       "$XDG_CONFIG_HOME/nvim",
-      "$XDG_CONFIG_HOME/herdr",
       "$XDG_CONFIG_HOME/hunk",
       "$XDG_CONFIG_HOME/ripgrep",
       "$XDG_CONFIG_HOME/octorus",
@@ -121,8 +120,7 @@
       "$XDG_CONFIG_HOME/gcloud"
     ],
 
-    "unix_socket_dir": ["$XDG_STATE_HOME/watchman/kohei_watanabe-state"],
-    "unix_socket": ["$XDG_CONFIG_HOME/herdr/herdr.sock"]
+    "unix_socket_dir": ["$XDG_STATE_HOME/watchman/kohei_watanabe-state"]
   },
 
   // ここから nolabs-ai/claude 由来

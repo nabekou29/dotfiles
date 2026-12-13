@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MessageDisplay hook: URL の直後に全角の括弧・句読点が続くとき、間に半角空白を入れて表示する。
 
-Claude Code の Markdown レンダラ (marked の GFM 拡張 autolink) も herdr の URL 判定も、
+Claude Code の Markdown レンダラ (marked の GFM 拡張 autolink) は、
 URL を空白の手前まで延ばし、末尾からは ASCII の記号しか削らない。そのため
 「https://example.com）を参照」は「）を参照」までリンクに含まれる。
 

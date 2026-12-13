@@ -17,7 +17,7 @@ local function cwd(ctx)
   return fg and fg.cwd
 end
 
--- herdr と同じ ctrl+b プレフィックス
+-- Herdr app と同じ ctrl+b プレフィックス
 rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+b>s", "pane.split", { direction = "down" })
 rex.bind("ctrl+b>shift+c", "client.tab.rename")

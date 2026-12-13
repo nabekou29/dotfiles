@@ -34,7 +34,6 @@ XDG_CONFIG_HOME = { default = "{{env.HOME}}/.config" }
 "~/.config/trev" = "home/.config/trev"
 "~/.config/wezterm" = "home/.config/wezterm"
 
-"~/.config/herdr/*" = "home/.config/herdr/*"       # サーバー・クライアントのログとプラグインの lock が同居する
 # ズームなど普段の操作で変わる値もアプリが同じファイルに書くので、決めたキーだけを書き込む
 "~/.config/herdr-app/settings.json/shared" = { source = "home/.config/herdr-app/settings.json", merge = true }
 "~/.config/herdr-app/keys.json" = "home/.config/herdr-app/keys.json"

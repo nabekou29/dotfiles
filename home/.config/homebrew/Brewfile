@@ -106,7 +106,6 @@ brew "watchexec"
 ## ---------- CLI Tools ----------
 brew "agent-browser"
 brew "gws"
-brew "herdr"
 brew "hunk"
 brew "nono"
 brew "hiro-o918/tap/rinkaku"
