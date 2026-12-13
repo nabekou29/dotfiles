@@ -1,2 +1,5 @@
 # ディレクトリ単位で symlink した先にツールが書き込む生成物
 __pycache__/
+# Herdr app が mod を読み込むたびに書き出すエディタ用の型定義
+home/.config/herdr-app/mods/*/gpui-kit.d.ts
+home/.config/herdr-app/mods/*/jsconfig.json

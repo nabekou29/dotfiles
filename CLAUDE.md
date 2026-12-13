@@ -26,8 +26,9 @@ symlink の粒度は2種類ある。
 glob の代償として、`home/` 側に足したものは `mise dotfiles apply` を再実行するまで
 張られず、消してもリンク切れは残る（mise は prune しない）。
 
-`~/.config/claude/` 直下だけは glob にできない。`skills` をディレクトリ丸ごと
-張ってしまい `~/.config/claude/skills/*` の宣言と衝突するため、個別に列挙している。
+`~/.config/claude/` と `~/.config/herdr-app/` の直下は glob にできない。`skills` や `mods` などを
+ディレクトリ丸ごと張ってしまい `~/.config/claude/skills/*` や `~/.config/herdr-app/mods/*` などの
+宣言と衝突するため、個別に列挙している。
 
 `~/.zshenv` だけは symlink ではなく `op inject` で生成する実ファイル。
 

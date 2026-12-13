@@ -1,0 +1,6 @@
+{
+  "place": "none",
+  "title": "Pane actions",
+  "overlay": { "kind": "window", "frame": "none", "key": "pane-actions", "keep": true },
+  "palette": [{ "title": "Start pane actions", "command": "mod.open", "args": { "name": "pane-actions" } }]
+}
