@@ -120,12 +120,20 @@
     }
   },
   "language": "日本語",
+  "spinnerTipsEnabled": false,
   "alwaysThinkingEnabled": true,
   "effortLevel": "xhigh",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "xhigh",
       "autoCompactWindow": "auto"
+    }
+  },
+  "pluginConfigs": {
+    "cc-plugin-easel@builtin": {
+      "options": {
+        "autoCharts": true
+      }
     }
   },
   "autoUpdatesChannel": "latest",
