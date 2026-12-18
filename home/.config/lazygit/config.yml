@@ -12,6 +12,9 @@ gui:
   language: "en"
   timeFormat: "2006-01-02T15:04:05Z07:00" # '02 Jan 06 15:04 MST' # https://pkg.go.dev/time#Time.Format
   commandLogSize: 16
+  # auto だと Herdr app が XTVERSION で ghostty と名乗るため detailed が選ばれ、
+  # Herdr が描けない branch drawing symbols (U+F5D0〜U+F60D) でグラフが崩れる
+  commitGraphStyle: classic
 # https://github.com/jesseduffield/lazygit/blob/master/docs/Custom_Command_Keybindings.md
 customCommands:
   - key: "<c-r>"
