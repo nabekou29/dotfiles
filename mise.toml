@@ -37,6 +37,7 @@ XDG_CONFIG_HOME = { default = "{{env.HOME}}/.config" }
 # ズームなど普段の操作で変わる値もアプリが同じファイルに書くので、決めたキーだけを書き込む
 "~/.config/herdr-app/settings.json/shared" = { source = "home/.config/herdr-app/settings.json", merge = true }
 "~/.config/herdr-app/keys.json" = "home/.config/herdr-app/keys.json"
+"~/.config/herdr-app/layouts/*" = "home/.config/herdr-app/layouts/*" # アプリが同梱のレイアウトと操作状態 (.state) をここに書き出す
 "~/.config/herdr-app/mods/*" = "home/.config/herdr-app/mods/*" # アプリが同梱の mod をここに書き出す
 "~/.config/herdr-app/themes/*" = "home/.config/herdr-app/themes/*" # アプリが同梱のテーマをここに書き出す
 "~/.config/zsh/*" = "home/.config/zsh/*"           # 補完定義が生成される
