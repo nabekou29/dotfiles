@@ -30,7 +30,7 @@ neovim = "nightly"
 golangci-lint-langserver = "latest"
 lua-language-server = "latest"
 terraform-ls = "latest"
-"github:blopker/codebook" = { version = "latest", exe = "codebook-lsp" }
+"github:blopker/codebook" = "latest"
 "cargo:https://github.com/skanehira/version-lsp.git" = "latest"
 
 ## ========== Linter / Formatter ==========
