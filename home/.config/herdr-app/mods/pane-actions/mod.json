@@ -2,5 +2,12 @@
   "place": "none",
   "title": "Pane actions",
   "overlay": { "kind": "window", "frame": "none", "key": "pane-actions", "keep": true },
-  "palette": [{ "title": "Start pane actions", "command": "mod.open", "args": { "name": "pane-actions" } }]
+  "palette": [
+    { "title": "Start pane actions", "command": "mod.open", "args": { "name": "pane-actions" } },
+    { "title": "Cycle opacity", "command": "pane-actions.opacity-next", "words": "transparent blur 透明度 透過" },
+    { "title": "Opacity: Solid", "command": "pane-actions.opacity-solid", "words": "transparent 透明度 不透明" },
+    { "title": "Opacity: Low", "command": "pane-actions.opacity-low", "words": "transparent 透明度" },
+    { "title": "Opacity: Medium", "command": "pane-actions.opacity-medium", "words": "transparent 透明度" },
+    { "title": "Opacity: High", "command": "pane-actions.opacity-high", "words": "transparent 透明度" }
+  ]
 }

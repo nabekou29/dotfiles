@@ -103,6 +103,7 @@
     "ctrl-b shift-w": "space.rename",
     "ctrl-b shift-d": "space.close",
     "ctrl-b b": "layout.toggle:sidebar",
+    "ctrl-b o": "pane-actions.opacity-next",
     "ctrl-b p": "app.settings",
     "ctrl-b shift-/": "app.help",
     "alt-shift-h": "tab.prev",
