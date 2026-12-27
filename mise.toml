@@ -303,8 +303,12 @@ if [ -z "$name" ]; then
   # 選ばずに閉じたときは何もせず終える
   name="$(ls | fzf --height=~40% --reverse --prompt='workflow> ')" || exit 0
 fi
-cd "$name"
-out="$(mktemp -d)/$name.alfredworkflow"
-zip -qr "$out" . -x prefs.plist '*__pycache__*' '*.DS_Store'
+work="$(mktemp -d)"
+out="$work/$name.alfredworkflow"
+# ビルドの生成物をリポジトリに残さないよう、コピーしたほうで作業する
+cp -R "$name" "$work/$name"
+cd "$work/$name"
+if [ -x dev/build ]; then dev/build; fi
+zip -qr "$out" . -x prefs.plist 'dev/*' '*__pycache__*' '*.DS_Store'
 open "$out"
 '''
