@@ -1,0 +1,110 @@
+{
+  "constraints": {
+    "region": "bottom"
+  },
+  "type": "view",
+  "layout": "border",
+  "spacing": 10,
+  "components": [
+    {
+      "constraints": {
+        "region": "left",
+        "position": "left"
+      },
+      "id": "sortpicker",
+      "type": "picker",
+      "selected": "{var:sort}",
+      "items": [
+        {
+          "text": "CPU 順",
+          "value": "cpu"
+        },
+        {
+          "text": "メモリ順",
+          "value": "memory"
+        }
+      ],
+      "events": [
+        {
+          "triggers": "changed",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "list",
+              "{value:search.text}",
+              "top"
+            ],
+            "variables": {
+              "sort": "{value:self.selected.value}"
+            }
+          }
+        }
+      ],
+      "tooltip": "⌘S で切り替え"
+    },
+    {
+      "constraints": {
+        "region": "centre",
+        "position": "left",
+        "stretch": "horizontal"
+      },
+      "id": "status",
+      "type": "label",
+      "text": "",
+      "colour": "secondaryLabelColor"
+    },
+    {
+      "constraints": {
+        "region": "right"
+      },
+      "type": "view",
+      "layout": "inline",
+      "spacing": 8,
+      "components": [
+        {
+          "type": "button",
+          "text": "終了 ↩",
+          "events": [
+            {
+              "triggers": "actioned",
+              "action": {
+                "type": "script",
+                "src": "scripts/monitor",
+                "args": [
+                  "kill",
+                  "{value:search.text}",
+                  "TERM",
+                  "{value:list.selected.uid}",
+                  "{var:shown_query}"
+                ],
+                "async": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "text": "強制終了 ⌘↩",
+          "events": [
+            {
+              "triggers": "actioned",
+              "action": {
+                "type": "script",
+                "src": "scripts/monitor",
+                "args": [
+                  "kill",
+                  "{value:search.text}",
+                  "KILL",
+                  "{value:list.selected.uid}",
+                  "{var:shown_query}"
+                ],
+                "async": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

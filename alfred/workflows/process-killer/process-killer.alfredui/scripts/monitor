@@ -1,0 +1,119 @@
+#!/usr/bin/python3
+"""Alfred UI から呼ばれ、JSON アクションを標準出力に返す。
+
+  monitor list <query> top                            一覧と使用状況を更新し、先頭を選ぶ
+  monitor list <query> keep <uid>                     同じく更新し、選択を保つ
+  monitor kill <query> <TERM|KILL> <uid> <shown>      選択中のプロセスを終了
+  monitor toggle-sort <query>                         CPU 順とメモリ順を切り替え
+  monitor copy <text>
+"""
+
+import json
+import os
+import sys
+
+import processes
+import system
+import terminate
+
+
+def list_update(query, select_top=False, selected="", sort=None):
+    # 前回の実行からの差で求める。初回だけは、この実行の開始から終わりまでの差になる
+    previous = os.environ.get("cpu_ticks")
+    before = json.loads(previous) if previous else system.cpu_ticks()
+    rows = processes.search(query, sort or os.environ.get("sort", "cpu"))
+    after = system.cpu_ticks()
+
+    cpu = system.cpu_percent(before, after)
+    used, total, swap, pressure = system.memory_status()
+    listing = {"data": {"type": "basic", "src": [to_row(p) for p in rows]}}
+    if select_top:
+        listing["select"] = processes.uid(rows[0]) if query.strip() and rows else ""
+    elif selected not in {processes.uid(p) for p in rows}:
+        # 何も指定しないと、消えた行の代わりに隣の行が選ばれ、続けて ↩ を押すと終了してしまう
+        listing["select"] = ""
+    return {
+        # shown_query は、いま表示している一覧がどの検索語のものかを表す
+        "variables": {"cpu_ticks": json.dumps(after), "shown_query": query},
+        "update": {"ids": {
+            "list": listing,
+            "cputext": {"text": f"{cpu:.0f}%"},
+            "cpubar": {"progress": cpu / 100, "colour": level_colour(cpu >= 70, cpu >= 90)},
+            "memorytext": {"text": memory_text(used, total, swap, pressure)},
+            "memorybar": {
+                "progress": used / total,
+                "colour": level_colour(pressure == "警告", pressure == "危険"),
+            },
+        }},
+    }
+
+
+def memory_text(used, total, swap, pressure):
+    text = f"{processes.memory(used)} / {processes.memory(total)}"
+    if swap:
+        text += f"  スワップ {processes.memory(swap)}"
+    return text if pressure == "正常" else f"{text}  プレッシャー: {pressure}"
+
+
+def level_colour(warning, critical):
+    if critical:
+        return "systemRedColor"
+    return "systemOrangeColor" if warning else "systemGreenColor"
+
+
+def to_row(process):
+    return {
+        "uid": processes.uid(process),
+        "pid": str(process["pid"]),
+        "tooltip": process["command"],
+        "icon.image": {"type": "fileicon", "src": processes.icon_path(process)},
+        "name.text": process["name"],
+        "ports.text": " ".join(f":{p}" for p in process["ports"]),
+        "command.text": f"PID {process['pid']}  {processes.short_command(process)}",
+        "cpu.text": f"{process['cpu']:.1f}%",
+        "memory.text": processes.memory(process["rss"]),
+    }
+
+
+def with_status(actions, message):
+    actions["update"]["ids"]["status"] = {"text": message}
+    return actions
+
+
+def kill(query, signal_name, uid, shown_query):
+    # 入力の直後は、一覧がまだ前の検索語のものかもしれない。
+    # 見えていないプロセスを終了しないよう、一覧を出し直すだけにする
+    if query != shown_query:
+        return with_status(list_update(query, True), "一覧を更新しました。もう一度実行してください")
+    if not uid:
+        return with_status(list_update(query), "プロセスを選択してください")
+    pid, _, started = uid.partition("-")
+    ended, message = terminate.terminate(int(pid), started, signal_name)
+    return with_status(list_update(query, selected="" if ended else uid), message)
+
+
+def toggle_sort(query):
+    sort = "cpu" if os.environ.get("sort") == "memory" else "memory"
+    actions = list_update(query, True, sort=sort)
+    actions["variables"]["sort"] = sort
+    actions["update"]["ids"]["sortpicker"] = {"selected": sort}
+    return actions
+
+
+def main():
+    command, args = sys.argv[1], sys.argv[2:]
+    if command == "list":
+        actions = list_update(args[0], args[1] == "top", "".join(args[2:]))
+    elif command == "kill":
+        actions = kill(*args)
+    elif command == "toggle-sort":
+        actions = toggle_sort(*args)
+    elif command == "copy":
+        actions = {"copy": {"type": "text", "src": args[0]}}
+    else:
+        raise SystemExit(f"unknown command: {command}")
+    print(json.dumps(actions, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

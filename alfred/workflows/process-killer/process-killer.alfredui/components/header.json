@@ -1,0 +1,155 @@
+{
+  "constraints": {
+    "region": "top"
+  },
+  "type": "view",
+  "layout": "inline",
+  "direction": "vertical",
+  "spacing": 10,
+  "components": [
+    {
+      "id": "search",
+      "type": "textfield",
+      "text": "{var:query}",
+      "placeholder": "ポート番号かプロセス名（:3000 でポートのみ）",
+      "focus": true,
+      "focusring": false,
+      "bordered": false,
+      "background": null,
+      "font": {
+        "size": 24
+      },
+      "events": [
+        {
+          "triggers": "changed",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "list",
+              "{value:search.text}",
+              "top"
+            ],
+            "variables": {
+              "query": "{value:self.text}"
+            }
+          }
+        },
+        {
+          "triggers": "actioned",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "kill",
+              "{value:search.text}",
+              "TERM",
+              "{value:list.selected.uid}",
+              "{var:shown_query}"
+            ],
+            "async": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "view",
+      "layout": "flex",
+      "rows": 1,
+      "cols": 2,
+      "spacing": 20,
+      "components": [
+        {
+          "constraints": {
+            "grid": {
+              "col": 0,
+              "row": 0,
+              "colweight": 0.5
+            }
+          },
+          "type": "view",
+          "layout": "border",
+          "spacing": 4,
+          "components": [
+            {
+              "constraints": {
+                "region": "left"
+              },
+              "type": "label",
+              "text": "CPU",
+              "colour": "secondaryLabelColor"
+            },
+            {
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 60
+                }
+              },
+              "id": "cputext",
+              "type": "label",
+              "text": "–",
+              "textalign": "right",
+              "font": {
+                "monospaced": "digits"
+              }
+            },
+            {
+              "constraints": {
+                "region": "bottom"
+              },
+              "id": "cpubar",
+              "type": "progress",
+              "thickness": 6
+            }
+          ]
+        },
+        {
+          "constraints": {
+            "grid": {
+              "col": 1,
+              "row": 0,
+              "colweight": 0.5
+            }
+          },
+          "type": "view",
+          "layout": "border",
+          "spacing": 4,
+          "components": [
+            {
+              "constraints": {
+                "region": "left"
+              },
+              "type": "label",
+              "text": "メモリ",
+              "colour": "secondaryLabelColor"
+            },
+            {
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 260
+                }
+              },
+              "id": "memorytext",
+              "type": "label",
+              "text": "–",
+              "textalign": "right",
+              "font": {
+                "monospaced": "digits"
+              }
+            },
+            {
+              "constraints": {
+                "region": "bottom"
+              },
+              "id": "memorybar",
+              "type": "progress",
+              "thickness": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

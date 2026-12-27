@@ -291,3 +291,15 @@ if [ ! -e "$dest" ] || [ -z "$(find "$dest" -mtime -30 2>/dev/null)" ]; then
   echo "fetched: $dest"
 fi
 '''
+
+[tasks."alfred:install"]
+description = "alfred/workflows/<name> を固めて Alfred のインポート画面を開く"
+dir = "{{config_root}}/alfred/workflows"
+usage = 'arg "<name>" help="workflow のディレクトリ名"'
+run = '''
+set -eu
+cd "$usage_name"
+out="$(mktemp -d)/$usage_name.alfredworkflow"
+zip -qr "$out" . -x prefs.plist '*__pycache__*' '*.DS_Store'
+open "$out"
+'''

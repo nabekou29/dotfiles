@@ -1,0 +1,109 @@
+{
+  "bundleid": "com.nabekou29.alfred.process-killer.ui",
+  "variablesconfig": {
+    "query": {
+      "default": "",
+      "src": "args[0]"
+    },
+    "shown_query": {
+      "default": ""
+    },
+    "sort": {
+      "default": "cpu",
+      "persist": true,
+      "scriptenv": true
+    },
+    "cpu_ticks": {
+      "default": "",
+      "scriptenv": true
+    },
+    "selected_uid": {
+      "default": ""
+    }
+  },
+  "pulse": {
+    "src": "scripts/monitor",
+    "args": [
+      "list",
+      "{var:query}",
+      "keep",
+      "{var:selected_uid}"
+    ],
+    "interval": 2
+  },
+  "window": {
+    "title": "Process Killer",
+    "size": {
+      "height": 560
+    },
+    "padding": 12,
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "spacing": 10,
+      "events": [
+        {
+          "triggers": "preload",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "list",
+              "{var:query}",
+              "top"
+            ]
+          }
+        }
+      ],
+      "shortcuts": [
+        {
+          "shortcut": "↑",
+          "action": {
+            "type": "function",
+            "src": "list",
+            "args": "selectprevious"
+          }
+        },
+        {
+          "shortcut": "↓",
+          "action": {
+            "type": "function",
+            "src": "list",
+            "args": "selectnext"
+          }
+        },
+        {
+          "shortcut": "⌘↩",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "kill",
+              "{value:search.text}",
+              "KILL",
+              "{value:list.selected.uid}",
+              "{var:shown_query}"
+            ],
+            "async": true
+          }
+        },
+        {
+          "shortcut": "⌘S",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "toggle-sort",
+              "{value:search.text}"
+            ]
+          }
+        }
+      ],
+      "components": [
+        "{file:components/header.json}",
+        "{file:components/list.json}",
+        "{file:components/footer.json}"
+      ]
+    }
+  }
+}

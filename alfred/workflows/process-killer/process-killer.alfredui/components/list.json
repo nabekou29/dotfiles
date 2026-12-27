@@ -1,0 +1,206 @@
+{
+  "constraints": {
+    "region": "centre"
+  },
+  "id": "list",
+  "type": "dataview",
+  "placeholder": "一致するプロセスがありません",
+  "spacing": 2,
+  "behaviour": {
+    "selection": {
+      "allowempty": true
+    }
+  },
+  "data": {
+    "type": "basic",
+    "src": []
+  },
+  "cell": {
+    "height": 44,
+    "init": {
+      "row.background": null,
+      "name.colour": "labelColor",
+      "command.colour": "secondaryLabelColor",
+      "cpu.colour": "labelColor",
+      "memory.colour": "labelColor",
+      "ports.colour": "systemBlueColor"
+    },
+    "selected": {
+      "row.background": "alfredSelectedResultBackgroundColor",
+      "name.colour": "alfredSelectedResultTextColor",
+      "command.colour": "alfredSelectedResultTextColor",
+      "cpu.colour": "alfredSelectedResultTextColor",
+      "memory.colour": "alfredSelectedResultTextColor",
+      "ports.colour": "alfredSelectedResultTextColor"
+    },
+    "root": {
+      "id": "row",
+      "type": "view",
+      "layout": "border",
+      "padding": 6,
+      "spacing": 10,
+      "cornerradius": 6,
+      "menu": [
+        {
+          "text": "終了",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "kill",
+              "{value:search.text}",
+              "TERM",
+              "{data:uid}",
+              "{var:shown_query}"
+            ],
+            "async": true
+          }
+        },
+        {
+          "text": "強制終了",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "kill",
+              "{value:search.text}",
+              "KILL",
+              "{data:uid}",
+              "{var:shown_query}"
+            ],
+            "async": true
+          }
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "text": "PID をコピー",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "copy",
+              "{data:pid}"
+            ]
+          }
+        },
+        {
+          "text": "コマンドをコピー",
+          "action": {
+            "type": "script",
+            "src": "scripts/monitor",
+            "args": [
+              "copy",
+              "{data:tooltip}"
+            ]
+          }
+        }
+      ],
+      "components": [
+        {
+          "constraints": {
+            "region": "left",
+            "position": "centre",
+            "size": {
+              "width": 28,
+              "height": 28
+            }
+          },
+          "id": "icon",
+          "type": "imageview"
+        },
+        {
+          "constraints": {
+            "region": "centre"
+          },
+          "type": "view",
+          "layout": "inline",
+          "direction": "vertical",
+          "components": [
+            {
+              "id": "name",
+              "type": "label",
+              "font": {
+                "weight": "medium"
+              }
+            },
+            {
+              "id": "command",
+              "type": "label",
+              "font": {
+                "size": "small"
+              },
+              "linebreak": "truncatetail"
+            }
+          ]
+        },
+        {
+          "constraints": {
+            "region": "right"
+          },
+          "type": "view",
+          "layout": "inline",
+          "spacing": 8,
+          "components": [
+            {
+              "id": "ports",
+              "type": "label",
+              "font": {
+                "monospaced": "digits",
+                "weight": "semibold"
+              },
+              "textalign": "right",
+              "constraints": {
+                "position": "centre",
+                "size": {
+                  "width": 130
+                }
+              }
+            },
+            {
+              "id": "cpu",
+              "type": "label",
+              "textalign": "right",
+              "constraints": {
+                "position": "centre",
+                "size": {
+                  "width": 64
+                }
+              },
+              "font": {
+                "monospaced": "digits"
+              }
+            },
+            {
+              "id": "memory",
+              "type": "label",
+              "textalign": "right",
+              "constraints": {
+                "position": "centre",
+                "size": {
+                  "width": 72
+                }
+              },
+              "font": {
+                "monospaced": "digits"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "triggers": "changed",
+      "action": {
+        "type": "json",
+        "variables": {
+          "selected_uid": "{value:self.selected.uid}"
+        },
+        "src": {}
+      }
+    }
+  ]
+}

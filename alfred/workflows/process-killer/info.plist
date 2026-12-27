@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.nabekou29.alfred.process-killer</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>3B0E5B0C-6E0B-4B53-9C55-0C1B7A1F2D01</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3B0E5B0C-6E0B-4B53-9C55-0C1B7A1F2D02</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>nabekou29</string>
+	<key>description</key>
+	<string>ポート番号やプロセス名で検索して終了する。CPU とメモリの使用状況も表示する</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Process Killer</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>ポート番号かプロセス名で検索して終了</string>
+				<key>text</key>
+				<string>Process Killer</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>3B0E5B0C-6E0B-4B53-9C55-0C1B7A1F2D01</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>launchmode</key>
+				<integer>0</integer>
+				<key>path</key>
+				<string>process-killer.alfredui</string>
+				<key>stackview</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.userinterface.alfredui</string>
+			<key>uid</key>
+			<string>3B0E5B0C-6E0B-4B53-9C55-0C1B7A1F2D02</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>`kill` で画面を開きます。`kill 3000` のように、続けて検索語も指定できます。
+
+- `:3000` : 待ち受けポートだけを検索
+- `3000` : ポート・PID・名前・コマンドラインを検索
+- `node vite` : 空白区切りで絞り込み
+
+↑↓ で選び、↩ で終了 (SIGTERM)、⌘↩ で強制終了 (SIGKILL) します。⌘S で CPU 順とメモリ順を切り替えます。右クリックで PID やコマンドをコピーできます。
+
+対象は自分のプロセスだけです。
+</string>
+	<key>uidata</key>
+	<dict>
+		<key>3B0E5B0C-6E0B-4B53-9C55-0C1B7A1F2D01</key>
+		<dict>
+			<key>xpos</key>
+			<real>50.0</real>
+			<key>ypos</key>
+			<real>50.0</real>
+		</dict>
+		<key>3B0E5B0C-6E0B-4B53-9C55-0C1B7A1F2D02</key>
+		<dict>
+			<key>xpos</key>
+			<real>270.0</real>
+			<key>ypos</key>
+			<real>50.0</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>kill</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+	</array>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>2.0.1</string>
+	<key>webaddress</key>
+	<string></string>
+</dict>
+</plist>
