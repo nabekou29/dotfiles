@@ -5,10 +5,9 @@ if vim.g.vscode then
   return
 end
 
--- nvim 内ウィンドウ移動。Herdr app / Rex 配下では画面端で隣ペインへ抜ける。
+-- nvim 内ウィンドウ移動。Herdr app 配下では画面端で隣ペインへ抜ける。
 do
   local directions = { h = "left", j = "down", k = "up", l = "right" }
-  local in_rex = vim.env.REX_BLOCK ~= nil
   -- Herdr app の端末を動かす herdr-core が渡す
   local in_herdr_app = vim.env.HC_TERMINAL_ID ~= nil
   local function move(hjkl)
@@ -17,9 +16,7 @@ do
     if oldwin ~= vim.api.nvim_get_current_win() then
       return
     end
-    if in_rex then
-      vim.fn.system({ "rex", "focus", directions[hjkl] })
-    elseif in_herdr_app then
+    if in_herdr_app then
       vim.fn.system({ "herdr-app", "do", "pane.go", "--direction", directions[hjkl] })
     end
   end

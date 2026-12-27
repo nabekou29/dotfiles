@@ -44,7 +44,6 @@ XDG_CONFIG_HOME = { default = "{{env.HOME}}/.config" }
 "~/.config/mise/*" = "home/.config/mise/*"         # miserc.toml (profile 指定) はマシン固有なので repo では管理しない
 "~/.config/homebrew/*" = "home/.config/homebrew/*" # brew 自身が trust.json を書き込む
 "~/.config/hunk/*" = "home/.config/hunk/*"         # 起動時に state.json を書き込む
-"~/.config/rex/*" = "home/.config/rex/*"           # rex terminfo setup が ssh の guard を書き込む
 "~/.config/nono/profiles/*" = "home/.config/nono/profiles/*" # save-profile で書き直されるマシンごとのプロファイルが同居する
 "~/.config/nono/hooks" = "home/.config/nono/hooks"
 
@@ -120,16 +119,6 @@ ShowPercent = "YES"
 # ネットワークボリュームに .DS_Store を作らない
 DSDontWriteNetworkStores = true
 
-# Rex の init.lua (rex.set) はまだアプリの一般設定を扱えないので、設定画面が書き込む defaults を宣言する。
-# キー名はドキュメントにない内部のもので、Rex の更新で変わりうる。
-[bootstrap.macos.defaults."com.superlogical.rex"]
-"Workspace.terminalFontName" = "Moralerspace Krypton"
-"Workspace.terminalFontPointSize" = 13.0
-# Option を Alt として送る (alt+j/k などを端末内のプログラムに届けるため)
-"Workspace.terminalOptionKeyBehavior" = "actsAsAlt"
-# ダークモードのテーマ。post-defaults で書き込む Iceberg Dark (rex/custom-themes.json) の ID
-"Workspace.darkThemeID" = "custom-B1DBD95D-4A8B-4538-820C-95985A5D024B"
-
 [bootstrap.files."/etc/pam.d/sudo_local"]
 # Touch ID で sudo 認証し、蓋を閉じていて使えない時は Apple Watch で認証する。
 # sudo への昇格は mise が行う。
@@ -143,7 +132,7 @@ auth       sufficient     pam_tid.so
 [bootstrap.hooks]
 pre-defaults = "mkdir -p ~/Downloads/_screenshot"
 # [bootstrap.macos.defaults] で表現できない設定を補い、最後に変更を反映させる。
-# ネストした辞書 (NSUserKeyEquivalents / AppleSymbolicHotKeys)、data 型の値 (Rex のテーマ) と、
+# ネストした辞書 (NSUserKeyEquivalents / AppleSymbolicHotKeys) と、
 # 絶対パスが必要な値 (~ はリテラルとして書かれてしまう) はここで直接書く。
 post-defaults = '''
 # azooKey の「いい感じ変換」を F12 (U+F70F は F12 の私用領域コード) に割り当てる
@@ -161,10 +150,6 @@ done
 
 defaults write com.apple.screencapture location -string "$HOME/Downloads/_screenshot"
 
-# Rex のカスタムテーマ。Ghostty 同梱の Iceberg Dark を Rex の Import Theme で取り込み、保存された値を書き出したもの。
-# 値は JSON を包んだ data 型で、テーマの一覧を丸ごと置き換える
-defaults write com.superlogical.rex Workspace.customThemes -data "$(xxd -p '{{config_root}}/rex/custom-themes.json' | tr -d '\n')"
-
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u || true
 killall Dock Finder SystemUIServer 2>/dev/null || true
 '''
@@ -172,15 +157,13 @@ killall Dock Finder SystemUIServer 2>/dev/null || true
 # mise bootstrap が dotfiles とツールを収束させた後に呼ぶ (bootstrap の最終ステップ)。
 # 宣言では表せない生成物 (シークレット / 外部リソース / ビルド成果物) をここで作る。
 [tasks.bootstrap]
-description = "生成物とパッケージを収束させる (secrets / externals / karabiner / terminfo / Brewfile / rex / skills / nono profile / pam-watchid)"
+description = "生成物とパッケージを収束させる (secrets / externals / karabiner / terminfo / Brewfile / skills / nono profile / pam-watchid)"
 run = [
   "mise run secrets",
   "mise run externals",
   "mise run karabiner-build",
   "bash {{config_root}}/scripts/install-terminfo.sh",
   "mise run packages",
-  # rex は Brewfile の rex-app で入るので packages の後
-  "mise run rex-setup",
   # brew が入れた実体に張るので packages の後
   "mise run claude-skills",
   "mise run nono-profile",
@@ -274,16 +257,7 @@ brew bundle cleanup --global --force
 
 [tasks.update]
 description = "パッケージと dev ツールを更新"
-run = ["brew update", "brew upgrade", "mise run packages", "mise run rex-setup", "mise upgrade"]
-
-# xterm-rex の中身は Rex がビルドに使う libghostty に合わせて変わり、スキルも Rex の版に合わせて
-# 更新される。どちらの setup も古いものを入れ直すので、update からも呼んで追従させる。
-# Claude Code の hook は dotfiles 管理の settings.json に入り、スキルは skills/rex に実体ができる。
-[tasks.rex-setup]
-description = "Rex の terminfo (xterm-rex)・ssh guard と、Claude Code 用のスキル・hook を入れる"
-# 初回 bootstrap では CLAUDE_CONFIG_DIR を定義する ~/.zshenv がまだシェルに読まれていないので、ここで渡す
-env = { CLAUDE_CONFIG_DIR = "{{env.HOME}}/.config/claude" }
-run = ["rex terminfo setup", "rex skill setup --agent claude"]
+run = ["brew update", "brew upgrade", "mise run packages", "mise upgrade"]
 
 [tasks.secrets]
 description = "1Password から ~/.zshenv を生成"

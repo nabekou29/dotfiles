@@ -180,7 +180,7 @@ add-zle-hook-widget line-init _push-line-restore
 # PS2 は Powerlevel10k の対象外なのでここで付ける。
 PS2=$'%{\e]133;P;k=s\a%}%_> %{\e]133;B\a%}'
 
-# WezTerm 以外の端末 (Rex など) が設定した TERM は上書きしない
+# WezTerm 以外の端末が設定した TERM は上書きしない
 if [[ $TERM_PROGRAM == WezTerm ]] && infocmp wezterm &>/dev/null; then
     export TERM=wezterm
 fi
