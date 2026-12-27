@@ -153,8 +153,8 @@ defaults write -g NSUserKeyEquivalents -dict-add "いい感じ変換（無効/�
 
 # 他のキーバインドと衝突するショートカットを無効化する
 # 52: Dock 自動表示/非表示, 60/61: 入力ソース切替, 64: Spotlight, 65: Finder 検索,
-# 28-31/184: スクリーンショット各種
-for key in 52 60 61 64 65 28 29 30 31 184; do
+# 28-31/184: スクリーンショット各種, 261: 選択範囲について Siri に質問 (Cmd+Shift+6)
+for key in 52 60 61 64 65 28 29 30 31 184 261; do
   defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys \
     -dict-add "$key" "<dict><key>enabled</key><false/></dict>"
 done
