@@ -121,8 +121,9 @@ DSDontWriteNetworkStores = true
 
 # キー名はドキュメントにない内部のもので、DockDoor の更新で変わりうる。
 [bootstrap.macos.defaults."com.ethanbills.DockDoor"]
-# ウィンドウ切り替え (Option+Tab) には、現在のスペースで見えているウィンドウだけを出す
+# ウィンドウ切り替え (Option+Tab) には、現在のスペース・現在のモニターで見えているウィンドウだけを出す
 showWindowsFromCurrentSpaceOnlyInSwitcher = true
+showWindowsFromCurrentMonitorOnlyInSwitcher = true
 includeHiddenWindowsInSwitcher = false
 showWindowlessAppsInSwitcher = false
 
