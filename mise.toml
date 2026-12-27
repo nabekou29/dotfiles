@@ -119,6 +119,13 @@ ShowPercent = "YES"
 # ネットワークボリュームに .DS_Store を作らない
 DSDontWriteNetworkStores = true
 
+# キー名はドキュメントにない内部のもので、DockDoor の更新で変わりうる。
+[bootstrap.macos.defaults."com.ethanbills.DockDoor"]
+# ウィンドウ切り替え (Option+Tab) には、現在のスペースで見えているウィンドウだけを出す
+showWindowsFromCurrentSpaceOnlyInSwitcher = true
+includeHiddenWindowsInSwitcher = false
+showWindowlessAppsInSwitcher = false
+
 [bootstrap.files."/etc/pam.d/sudo_local"]
 # Touch ID で sudo 認証し、蓋を閉じていて使えない時は Apple Watch で認証する。
 # sudo への昇格は mise が行う。
