@@ -1,0 +1,70 @@
+{
+  "constraints": {
+    "region": "bottom"
+  },
+  "type": "view",
+  "layout": "border",
+  "spacing": 10,
+  "components": [
+    {
+      "constraints": {
+        "region": "centre"
+      },
+      "type": "view",
+      "layout": "inline",
+      "direction": "vertical",
+      "components": [
+        {
+          "id": "name",
+          "type": "label",
+          "text": "",
+          "font": {
+            "weight": "medium"
+          }
+        },
+        {
+          "id": "keywords",
+          "type": "label",
+          "text": "",
+          "colour": "secondaryLabelColor",
+          "font": {
+            "size": "small"
+          }
+        }
+      ]
+    },
+    {
+      "constraints": {
+        "region": "right",
+        "position": "right",
+        "size": {
+          "width": 170
+        }
+      },
+      "type": "view",
+      "layout": "inline",
+      "direction": "vertical",
+      "components": [
+        {
+          "id": "status",
+          "type": "label",
+          "text": "",
+          "textalign": "right",
+          "colour": "systemPurpleColor",
+          "font": {
+            "size": "small"
+          }
+        },
+        {
+          "type": "label",
+          "text": "↩ 貼り付け　⌘↩ コピー",
+          "textalign": "right",
+          "colour": "secondaryLabelColor",
+          "font": {
+            "size": "small"
+          }
+        }
+      ]
+    }
+  ]
+}

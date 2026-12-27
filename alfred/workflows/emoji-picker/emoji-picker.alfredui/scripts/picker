@@ -1,0 +1,117 @@
+#!/usr/bin/python3
+"""Alfred UI から呼ばれ、JSON アクションを標準出力に返す。
+
+  picker search <query>              辞書と履歴から候補を出す
+  picker suggest <query>             ローカル AI の候補を加える (約 1 秒かかる)
+  picker pick <query> <shown> <emoji> <paste|copy>
+"""
+
+import json
+import pathlib
+import subprocess
+import sys
+
+import dictionary
+import history
+
+SUGGEST = pathlib.Path(__file__).parent / "suggest"
+# suggest の実行中に検索語が変わったかを知るため、最後に表示した検索語を残しておく
+LATEST_QUERY = history.FOLDER / "latest-query"
+COLUMNS = 8
+HISTORY_ROWS = 2
+
+
+def candidates(entries, query):
+    by_key = {dictionary.key(e[0]): e for e in entries}
+    used = [by_key[dictionary.key(e)] for e in history.ranked(query) if dictionary.key(e) in by_key]
+    if not query.strip():
+        used = used[:COLUMNS * HISTORY_ROWS]
+    matched = dictionary.search(entries, query) if query.strip() else entries
+    return unique([*used, *matched])
+
+
+def unique(entries):
+    return list({e[0]: e for e in entries}.values())
+
+
+def to_cell(entry, suggested=False):
+    emoji, name, words, _ = entry
+    return {
+        "uid": emoji,
+        "name": name,
+        "keywords": "、".join(w for w in words if not w.isascii()),
+        "tooltip": name,
+        "emoji.text": emoji,
+        "badge.text": "✦" if suggested else "",
+    }
+
+
+def search(query):
+    history.FOLDER.mkdir(parents=True, exist_ok=True)
+    LATEST_QUERY.write_text(query)
+    cells = [to_cell(e) for e in candidates(dictionary.load(), query)]
+    # 入力を待たせないよう非同期で呼ばれるので、古い検索語の結果が後から届くことがある
+    if LATEST_QUERY.read_text() != query:
+        return {}
+    return {"variables": {"shown_query": query}, "update": {"ids": {
+        "grid": {"data": {"type": "basic", "src": cells}, "select": cells[0]["uid"] if cells else ""},
+        "status": {"text": ""},
+        **description(cells[0] if cells else None),
+    }}}
+
+
+def description(cell):
+    return {
+        "name": {"text": cell["name"] if cell else ""},
+        "keywords": {"text": cell["keywords"] if cell else ""},
+    }
+
+
+def suggest(query):
+    if not SUGGEST.exists():
+        return {"update": {"ids": {"status": {"text": ""}}}}
+    # 検索語がないときも呼び、最初の検索が速くなるようモデルを読み込ませておく
+    result = subprocess.run([SUGGEST, query], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    if LATEST_QUERY.read_text() != query:
+        return {}
+    if not query.strip():
+        return {"update": {"ids": {"status": {"text": ""}}}}
+
+    entries = dictionary.load()
+    by_key = {dictionary.key(e[0]): e for e in entries}
+    # モデルは絵文字でない文字や存在しない組み合わせも返すので、辞書にあるものだけを使う
+    answers = map(dictionary.key, result.stdout.decode().split())
+    suggested = unique(by_key[a] for a in answers if a in by_key)
+    shown = candidates(entries, query)
+    # 選ぼうとしている候補が動かないよう、先頭の 2 行には割り込まない
+    head, tail = shown[:COLUMNS * 2], shown[COLUMNS * 2:]
+    added = [e for e in suggested if e not in head]
+    if not added:
+        return {"update": {"ids": {"status": {"text": ""}}}}
+    cells = [to_cell(e) for e in head] + [to_cell(e, True) for e in added]
+    cells += [to_cell(e) for e in tail if e not in added]
+    ids = {
+        "grid": {"data": {"type": "basic", "src": cells}},
+        "status": {"text": f"✦ AI の候補 {len(added)} 件"},
+    }
+    if not shown:
+        ids["grid"]["select"] = cells[0]["uid"]
+        ids.update(description(cells[0]))
+    return {"update": {"ids": ids}}
+
+
+def pick(query, shown_query, emoji, output):
+    if query != shown_query:
+        # 候補の表示が入力に追いついていない。前の検索語の絵文字ではなく、いまの検索語の先頭を選ぶ
+        entries = candidates(dictionary.load(), query)
+        emoji = entries[0][0] if entries else ""
+    if not emoji:
+        return {}
+    history.record(query, emoji)
+    return {"finish": {"args": emoji, "variables": {"paste": "1" if output == "paste" else "0"}}}
+
+
+COMMANDS = {"search": search, "suggest": suggest, "pick": pick}
+
+if __name__ == "__main__":
+    print(json.dumps(COMMANDS[sys.argv[1]](*sys.argv[2:]), ensure_ascii=False))

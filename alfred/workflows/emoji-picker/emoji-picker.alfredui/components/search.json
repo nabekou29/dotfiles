@@ -1,0 +1,70 @@
+{
+  "constraints": {
+    "region": "top"
+  },
+  "id": "search",
+  "type": "textfield",
+  "text": "{var:query}",
+  "placeholder": "気持ちや場面、名前で検索",
+  "focus": true,
+  "focusring": false,
+  "bordered": false,
+  "background": null,
+  "font": {
+    "size": 24
+  },
+  "events": [
+    {
+      "triggers": "changed",
+      "action": {
+        "type": "script",
+        "src": "scripts/picker",
+        "args": [
+          "search",
+          "{value:search.text}"
+        ],
+        "async": true
+      }
+    },
+    {
+      "triggers": "typingstopped",
+      "action": [
+        {
+          "type": "json",
+          "src": {
+            "update": {
+              "ids": {
+                "status": {
+                  "text": "✦ 考え中…"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "script",
+          "src": "scripts/picker",
+          "args": [
+            "suggest",
+            "{value:search.text}"
+          ],
+          "async": true
+        }
+      ]
+    },
+    {
+      "triggers": "actioned",
+      "action": {
+        "type": "script",
+        "src": "scripts/picker",
+        "args": [
+          "pick",
+          "{value:search.text}",
+          "{var:shown_query}",
+          "{value:grid.selected.uid}",
+          "paste"
+        ]
+      }
+    }
+  ]
+}

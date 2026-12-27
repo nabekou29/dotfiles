@@ -1,0 +1,123 @@
+{
+  "constraints": {
+    "region": "centre"
+  },
+  "id": "grid",
+  "type": "dataview",
+  "cols": 8,
+  "spacing": 4,
+  "placeholder": "一致する絵文字がありません",
+  "data": {
+    "type": "basic",
+    "src": []
+  },
+  "cell": {
+    "height": 64,
+    "init": {
+      "cell.background": null,
+      "badge.colour": "systemPurpleColor"
+    },
+    "selected": {
+      "cell.background": "alfredSelectedResultBackgroundColor",
+      "badge.colour": "alfredSelectedResultTextColor"
+    },
+    "root": {
+      "id": "cell",
+      "type": "view",
+      "layout": "stack",
+      "cornerradius": 8,
+      "menu": [
+        {
+          "text": "貼り付け",
+          "action": {
+            "type": "script",
+            "src": "scripts/picker",
+            "args": [
+              "pick",
+              "{var:shown_query}",
+              "{var:shown_query}",
+              "{data:uid}",
+              "paste"
+            ]
+          }
+        },
+        {
+          "text": "コピー",
+          "action": {
+            "type": "script",
+            "src": "scripts/picker",
+            "args": [
+              "pick",
+              "{var:shown_query}",
+              "{var:shown_query}",
+              "{data:uid}",
+              "copy"
+            ]
+          }
+        }
+      ],
+      "components": [
+        {
+          "constraints": {
+            "position": "centre"
+          },
+          "id": "emoji",
+          "type": "label",
+          "textalign": "centre",
+          "font": {
+            "size": 34
+          }
+        },
+        {
+          "constraints": {
+            "position": "topright"
+          },
+          "id": "badge",
+          "type": "label",
+          "textalign": "right",
+          "font": {
+            "size": "small"
+          }
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "triggers": "changed",
+      "action": {
+        "type": "json",
+        "variables": {
+          "name": "{value:self.selected.name}",
+          "keywords": "{value:self.selected.keywords}"
+        },
+        "src": {
+          "update": {
+            "ids": {
+              "name": {
+                "text": "{var:name}"
+              },
+              "keywords": {
+                "text": "{var:keywords}"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "triggers": "doubleclicked",
+      "action": {
+        "type": "script",
+        "src": "scripts/picker",
+        "args": [
+          "pick",
+          "{var:shown_query}",
+          "{var:shown_query}",
+          "{value:grid.selected.uid}",
+          "paste"
+        ]
+      }
+    }
+  ]
+}

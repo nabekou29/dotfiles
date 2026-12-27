@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Unicode の公開データから resources/emoji.json を作り直す。
+
+emoji.json は [絵文字, 日本語名, [キーワード...], [照合用の語...]] の配列で、絵文字キーボードの並び順に従う。
+照合用の語は、名前とキーワードを正規化したもの。検索のたびに正規化すると、1 回に 0.1 秒以上かかる。
+"""
+
+import json
+import pathlib
+import re
+import sys
+import urllib.request
+
+ROOT = pathlib.Path(__file__).parent.parent / "emoji-picker.alfredui"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import dictionary  # noqa: E402
+
+EMOJI_VERSION = "17.0"  # macOS 27.3 の Apple Color Emoji が描画できる最新版
+CLDR_VERSION = "49.1.0"
+
+EMOJI_TEST = f"https://unicode.org/Public/{EMOJI_VERSION}.0/emoji/emoji-test.txt"
+CLDR = f"https://raw.githubusercontent.com/unicode-org/cldr-json/{CLDR_VERSION}"
+RESOURCES = ROOT / "resources"
+SKIN_TONES = re.compile("[\U0001F3FB-\U0001F3FF]")
+
+
+def fetch(url):
+    with urllib.request.urlopen(url) as response:
+        return response.read().decode()
+
+
+def annotations(language):
+    merged = {}
+    for package, root in (("annotations", "annotations"), ("annotations-derived", "annotationsDerived")):
+        folder = "cldr-annotations-full" if package == "annotations" else "cldr-annotations-derived-full"
+        data = json.loads(fetch(f"{CLDR}/cldr-json/{folder}/{root}/{language}/annotations.json"))
+        merged.update(data[root]["annotations"])
+    return merged
+
+
+def main():
+    ja, en = annotations("ja"), annotations("en")
+    entries = []
+    for line in fetch(EMOJI_TEST).splitlines():
+        matched = re.match(r"[0-9A-F ]+; fully-qualified\s+# (\S+) E", line)
+        if not matched or SKIN_TONES.search(matched[1]):
+            continue
+        emoji = matched[1]
+        key = emoji.replace("\ufe0f", "")  # CLDR のキーは異体字セレクタを含まない
+        name = ja[key]["tts"][0]
+        words = [en[key]["tts"][0], *ja[key].get("default", []), *en[key].get("default", [])]
+        words = [w for w in dict.fromkeys(words) if w != name]
+        entries.append([emoji, name, words, list(dict.fromkeys(map(dictionary.normalize, (name, *words))))])
+    RESOURCES.mkdir(exist_ok=True)
+    body = ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in entries)
+    (RESOURCES / "emoji.json").write_text(f"[\n{body}\n]\n")
+    (RESOURCES / "LICENSE-UNICODE").write_text(fetch(f"{CLDR}/LICENSE"))
+    print(f"{len(entries)} emojis")
+
+
+if __name__ == "__main__":
+    main()

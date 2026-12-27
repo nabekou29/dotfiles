@@ -1,0 +1,102 @@
+{
+  "bundleid": "com.nabekou29.alfred.emoji-picker.ui",
+  "variablesconfig": {
+    "query": {
+      "default": "",
+      "src": "args[0]"
+    },
+    "shown_query": {
+      "default": ""
+    }
+  },
+  "window": {
+    "title": "Emoji Picker",
+    "size": {
+      "height": 520
+    },
+    "padding": 12,
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "spacing": 10,
+      "events": [
+        {
+          "triggers": "preload",
+          "action": {
+            "type": "script",
+            "src": "scripts/picker",
+            "args": [
+              "search",
+              "{var:query}"
+            ]
+          }
+        },
+        {
+          "triggers": "launched",
+          "action": {
+            "type": "script",
+            "src": "scripts/picker",
+            "args": [
+              "suggest",
+              "{var:query}"
+            ],
+            "async": true
+          }
+        }
+      ],
+      "shortcuts": [
+        {
+          "shortcut": "↑",
+          "action": {
+            "type": "function",
+            "src": "grid",
+            "args": "selectup"
+          }
+        },
+        {
+          "shortcut": "↓",
+          "action": {
+            "type": "function",
+            "src": "grid",
+            "args": "selectdown"
+          }
+        },
+        {
+          "shortcut": "←",
+          "action": {
+            "type": "function",
+            "src": "grid",
+            "args": "selectprevious"
+          }
+        },
+        {
+          "shortcut": "→",
+          "action": {
+            "type": "function",
+            "src": "grid",
+            "args": "selectnext"
+          }
+        },
+        {
+          "shortcut": "⌘↩",
+          "action": {
+            "type": "script",
+            "src": "scripts/picker",
+            "args": [
+              "pick",
+              "{value:search.text}",
+              "{var:shown_query}",
+              "{value:grid.selected.uid}",
+              "copy"
+            ]
+          }
+        }
+      ],
+      "components": [
+        "{file:components/search.json}",
+        "{file:components/grid.json}",
+        "{file:components/footer.json}"
+      ]
+    }
+  }
+}
